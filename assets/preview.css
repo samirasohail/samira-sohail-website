@@ -44,14 +44,16 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-@media (max-height: 500px) {
+@media (max-height: 500px), (pointer: coarse) and (min-width: 800px) and (max-width: 1024px) {
   #mobile-menu {
     box-sizing: border-box;
     padding-top: var(--header-height, 0px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+}
 
+@media (max-height: 500px) {
   #mobile-menu .header-menu-nav-item a {
     margin-block: min(3vw, 2.2vh);
   }
