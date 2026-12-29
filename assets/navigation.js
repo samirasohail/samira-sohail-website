@@ -35,3 +35,14 @@ desktop.addEventListener('change', () => setMenuOpen(false));
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
 }).observe(header);
+
+// The original image layouts stack when their block has limited space.
+const imageLayoutObserver = new ResizeObserver((entries) => {
+  for (const {target, contentRect} of entries) {
+    target.classList.toggle('sqs-narrow-width', contentRect.width < 480);
+  }
+});
+
+for (const layout of document.querySelectorAll('.image-block-v2')) {
+  imageLayoutObserver.observe(layout);
+}
