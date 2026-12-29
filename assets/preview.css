@@ -31,6 +31,30 @@ body.header--menu-open #mobile-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition-property: opacity;
+}
+
+.header-burger-btn {
+  min-height: 44px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-height: 500px) {
+  #mobile-menu {
+    box-sizing: border-box;
+    padding-top: var(--header-height, 0px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #mobile-menu .header-menu-nav-item a {
+    margin-block: min(3vw, 2.2vh);
+  }
 }
 
 @media (max-width: 767px) {
