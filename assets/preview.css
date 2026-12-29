@@ -1,0 +1,46 @@
+:root {
+  --heading-font-font-family: Inter, Arial, sans-serif;
+  --meta-font-font-family: Inter, Arial, sans-serif;
+  --site-title-font-font-family: Inter, Arial, sans-serif;
+  --site-navigation-font-font-family: Inter, Arial, sans-serif;
+  --header-button-font-font-family: Inter, Arial, sans-serif;
+  --gallery-columns: 1;
+  --gallery-gap: 3.75vw;
+}
+
+.gallery-grid[data-columns="4"] {
+  --gallery-columns: 4;
+  --gallery-gap: 3vw;
+}
+
+.gallery-grid--layout-grid .gallery-grid-wrapper {
+  grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
+  gap: var(--gallery-gap);
+  width: auto;
+}
+
+.gallery-grid .gallery-grid-item:not([data-show]) .gallery-grid-item-wrapper {
+  opacity: 1;
+}
+
+body.header--menu-open {
+  overflow: hidden;
+}
+
+body.header--menu-open #mobile-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  .gallery-grid[data-columns="4"] {
+    --gallery-columns: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .header-menu, .burger-inner * {
+    transition: none !important;
+  }
+}

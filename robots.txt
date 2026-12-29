@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.samirasohail.com/sitemap.xml
